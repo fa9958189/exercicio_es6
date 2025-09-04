@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício ES6 - Alunos Aprovados</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #333;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+      margin: 20px auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #e6ffe6;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Lista de Alunos Aprovados</h1>
+  <div class="container">
+    <h3>Aprovados (nota ≥ 6):</h3>
+    <ul id="lista-aprovados"></ul>
+  </div>
+
+  <script>
+    // Array de objetos com alunos
+    const alunos = [
+      { nome: "Maria", nota: 8 },
+      { nome: "João", nota: 5 },
+      { nome: "Ana", nota: 7 },
+      { nome: "Pedro", nota: 4 },
+      { nome: "Lucas", nota: 9 }
+    ];
+
+    // Função que filtra os aprovados
+    function alunosAprovados(lista) {
+      return lista.filter(aluno => aluno.nota >= 6);
+    }
+
+    // Renderizar na tela
+    const aprovados = alunosAprovados(alunos);
+    const lista = document.getElementById("lista-aprovados");
+
+    aprovados.forEach(aluno => {
+      const li = document.createElement("li");
+      li.textContent = `${aluno.nome} - Nota: ${aluno.nota}`;
+      lista.appendChild(li);
+    });
+  </script>
+</body>
+</html>
